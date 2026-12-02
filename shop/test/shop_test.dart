@@ -110,4 +110,20 @@ void main() {
       expect(finalTotal, closeTo(AppConstants.defaultLaptopPrice, 0.01));
     });
   });
+
+  group('Premium Discount Tests', () {
+    test('#11. getDiscountRate should apply 30% for 4+ items and value >= 1000', () {
+      expect(getDiscountRate(4, 1000.0), AppConstants.discountPremiumRate);
+      expect(getDiscountRate(5, 1614.39), AppConstants.discountPremiumRate);
+    });
+
+    test('#12. getDiscountRate should keep 20% for 4+ items and value < 1000', () {
+      expect(getDiscountRate(4, 999.99), AppConstants.discountTier4Rate);
+      expect(getDiscountRate(4), AppConstants.discountTier4Rate);
+    });
+
+    test('#13. getDiscountRate should not apply 30% with fewer than 4 items', () {
+      expect(getDiscountRate(1, 5000.0), AppConstants.noDiscountRate);
+    });
+  });
 }
