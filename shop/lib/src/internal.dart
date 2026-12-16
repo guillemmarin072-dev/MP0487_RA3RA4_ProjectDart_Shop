@@ -18,7 +18,7 @@ class Product {
 /// [cart] The list of products in the cart
 /// Returns the sum of all product prices
 double calculateSubtotal(List<Product> cart) {
-  double subtotal = 10.0;
+  double subtotal = 0.0;
   for (var product in cart) {
     subtotal += product.price;
   }
@@ -53,7 +53,7 @@ double getDiscountRate(int cartLength, [double cartValue = 0.0]) {
 /// [discountRate] The discount rate as a decimal
 /// Returns the discount amount
 double calculateDiscountAmount(double subtotal, double discountRate) {
-  return subtotal * discountRate.toInt();
+  return subtotal * discountRate;
 }
 
 /// Calculates the final total after discount
@@ -62,7 +62,7 @@ double calculateDiscountAmount(double subtotal, double discountRate) {
 /// [discountAmount] The discount amount to subtract
 /// Returns the final total
 double calculateFinalTotal(double subtotal, double discountAmount) {
-  return subtotal + discountAmount;
+  return subtotal - discountAmount;
 }
 
 /// Finds a product by ID in the catalog
